@@ -5,7 +5,9 @@ product repository, or derived mechanically from one of those files. This page r
 
 Assembled on 2026-09-24. Re-synced the same day after `invoicerr-app/invoicerr#458` corrected the
 lockup's geometry: the three lockup SVGs were copied again from the frontend, and the four rasters
-derived from them were regenerated rather than resampled. See "Re-syncs" at the foot of this page.
+derived from them were regenerated rather than resampled. Re-synced again on 2026-12-02 against
+`invoicerr` `dev` and `landing` `main`, after the interface redesign. See "Re-syncs" at the foot of
+this page.
 
 ## Copied unchanged
 
@@ -19,7 +21,7 @@ derived from them were regenerated rather than resampled. See "Re-syncs" at the 
 | `logo/app-icon.svg` | `invoicerr/frontend/public/brand/logo-icon.svg` |
 | `favicon/*` (all 11 files) | `invoicerr/frontend/public/` |
 | `social/og.jpg` | `landing/public/og.jpg`, the file served at `https://invoicerr.app/og.jpg` |
-| `social/banner.webp` | `invoicerr/Invoicerr_banner.webp`, the product README's header image |
+| `social/banner.webp` | Originally `invoicerr/Invoicerr_banner.webp`. `invoicerr-app/invoicerr#457` deleted that file and pointed the product README at this copy, so this repository now holds the only one: it is the canonical banner, with no upstream left to re-sync from. |
 
 `invoicerr/documentation/static/img/brand/logo-full.svg` and `logo-white.svg` are byte-identical to
 the frontend copies (md5 checked), as are the documentation's and the landing's favicon files. The
@@ -56,12 +58,12 @@ the product produces its own.
 ## Known disagreements between existing copies
 
 These were found while gathering and are **not** resolved here. Nothing in another repository was
-touched.
+touched. Reviewed again on 2026-12-02.
 
-1. **`invoicerr/documentation/static/img/docusaurus-social-card.jpg` is still the stock Docusaurus
-   placeholder** - the green dinosaur and the words "Build optimized websites". It is wired as the
-   docs site's `image:` in `docusaurus.config.ts` line 170, so every link to `docs.invoicerr.app`
-   previews as Docusaurus rather than as Invoicerr. `social/og.jpg` here is the real card.
+1. **Resolved.** ~~`invoicerr/documentation/static/img/docusaurus-social-card.jpg` was still the
+   stock Docusaurus placeholder.~~ `invoicerr-app/invoicerr#457` deleted the placeholder, and the docs
+   site's `image:` (`docusaurus.config.ts` line 181) now points at `social/og.jpg` in this repository,
+   so `docs.invoicerr.app` previews as Invoicerr.
 2. **`social/og.jpg` is 1200 x 600, not the 1200 x 630 convention.** `landing/index.html` declares
    `og:image:height` as 600, so the declaration is honest and nothing is broken, but some crawlers
    letterbox a 2:1 card.
@@ -72,7 +74,12 @@ touched.
    one as the default.
 4. **The brand ink `#0f1f2a` is not `--foreground`.** The light `--foreground` token computes to
    `#061821`. The ink is `oklch(0.231 0.030 239.9)`, a separate fixed value. Deliberate or drift, it
-   is worth knowing before anyone "aligns" them.
+   is worth knowing before anyone "aligns" them. Still true on 2026-12-02: the redesign did not move
+   `--foreground`.
+5. **The landing site has not followed the redesign's typefaces.** Since `invoicerr-app/invoicerr#825`
+   the product sets its interface in IBM Plex Sans and its titles and amounts in Newsreader
+   (`frontend/src/index.css` lines 5 to 13). `landing/src/index.css` still imports Inter, Space
+   Grotesk and Space Mono, the faces of the first Lagune pass. `DESIGN.md` follows the product.
 
 ## Not produced, and why
 
@@ -105,3 +112,31 @@ Regenerated: `png/lockup-1024.png`, `png/lockup-512.png`, `png/lockup-white-1024
 
 The rasters are shorter than before because the lockup is: `png/lockup-1024.png` went from
 1024 x 285 to 1024 x 257. Nothing in the README fixes a height, so no markup needed changing.
+
+### 2026-12-02 - after the interface redesign
+
+Compared against `invoicerr-app/invoicerr` `dev` at `31378006` and `invoicerr-app/landing` `main` at
+`d0512fa`, file by file with md5.
+
+Copied files: no change. The six logo SVGs, the eleven favicon files and `social/og.jpg` are all
+byte-identical to their sources, and the documentation's and the landing's copies of the logos and
+favicons still match the frontend's. The redesign changed the interface, not the mark.
+
+`social/banner.webp`: its upstream file was deleted by `invoicerr-app/invoicerr#457`, which made this
+copy the canonical one (see "Copied unchanged"). Nothing to re-sync.
+
+Rasters: since no vector source moved, the files in `png/` and `preview/` were kept, and the new
+`Check` workflow (`.github/workflows/check.yml`) re-renders every one of them from its SVG on each
+change with `scripts/render-rasters.sh`, the recipe recorded above, and fails if a committed raster
+differs in size or in more than 0.5% of its pixels from a fresh render. The same workflow re-compares
+every copied file with its source and lints `DESIGN.md`.
+
+`DESIGN.md`: re-transcribed from `frontend/src/index.css` on `dev`. The redesign
+(`invoicerr-app/invoicerr#825` and its follow-ups) changed the control edge `input` (now 3:1 on
+`card`), the four sidebar tokens (the sidebar now sits on the page ground), added `ink-2`, `sunken`,
+`raised`, `link`, `focus` and the five `paper-*` tokens, replaced Inter, Space Grotesk and Space Mono
+with IBM Plex Sans and Newsreader, set a body size of 15px, replaced the `calc()` radius scale with
+fixed radii by role, and introduced named shadows. The brand literals (`#0f1f2a`, `#0099cb`) did not
+move.
+
+Known disagreements: number 1 is resolved, numbers 2 to 4 still hold, number 5 is new.

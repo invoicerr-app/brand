@@ -1,0 +1,126 @@
+name: Check
+
+# Proves on every change that this repository is what PROVENANCE.md says it is: DESIGN.md parses,
+# every raster is reproduced from its vector source, and every copied file still matches its source
+# in the product repositories.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  design-md:
+    name: DESIGN.md lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes @google/design.md@0.4.0 lint DESIGN.md
+
+  rasters:
+    name: Rasters reproduce from the SVGs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install librsvg and ImageMagick
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin imagemagick
+          rsvg-convert --version
+          convert -version | head -1
+      - name: Render every raster from its SVG
+        run: scripts/render-rasters.sh "$RUNNER_TEMP/rendered"
+      - name: Compare with the committed rasters
+        run: |
+          status=0
+          {
+            echo "| File | Committed | Rendered | Pixels off (fuzz 4%) |"
+            echo "| --- | --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for f in png/*.png preview/*.png; do
+            r="$RUNNER_TEMP/rendered/$f"
+            a=$(identify -format '%wx%h' "$f")
+            b=$(identify -format '%wx%h' "$r")
+            if [ "$a" != "$b" ]; then
+              echo "::error file=$f::size $a committed, $b rendered from the SVG"
+              echo "| \`$f\` | $a | $b | size differs |" >> "$GITHUB_STEP_SUMMARY"
+              status=1
+              continue
+            fi
+            off=$(compare -metric AE -fuzz 4% "$f" "$r" null: 2>&1 || true)
+            total=$(identify -format '%[fx:w*h]' "$f")
+            echo "| \`$f\` | $a | $b | $off of $total |" >> "$GITHUB_STEP_SUMMARY"
+            # Anti-aliasing may differ between librsvg builds; more than 0.5% of pixels is a real change.
+            if [ "$(awk -v o="$off" -v t="$total" 'BEGIN { print (o > t * 0.005) ? 1 : 0 }')" = 1 ]; then
+              echo "::error file=$f::$off of $total pixels differ from a fresh render of the SVG"
+              status=1
+            fi
+          done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-rasters
+          path: ${{ runner.temp }}/rendered
+
+  sources:
+    name: Copies match their sources
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: brand
+      - uses: actions/checkout@v4
+        with:
+          repository: invoicerr-app/invoicerr
+          ref: dev
+          path: invoicerr
+          sparse-checkout: |
+            frontend/public
+            frontend/src/index.css
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: invoicerr-app/landing
+          ref: main
+          path: landing
+          sparse-checkout: public/og.jpg
+          sparse-checkout-cone-mode: false
+      - name: Compare md5 of every copied file with its source
+        run: |
+          drift=0
+          {
+            echo "| This repository | Source | Result |"
+            echo "| --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          check() {
+            if [ ! -f "$2" ]; then
+              echo "::warning::$2 no longer exists (copied to $1)"
+              echo "| \`$1\` | \`$2\` | source missing |" >> "$GITHUB_STEP_SUMMARY"; drift=1; return
+            fi
+            if cmp -s "brand/$1" "$2"; then
+              echo "| \`$1\` | \`$2\` | identical |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning::brand/$1 differs from $2: a re-sync is due"
+              echo "| \`$1\` | \`$2\` | **differs** |" >> "$GITHUB_STEP_SUMMARY"; drift=1
+            fi
+          }
+          check logo/mark.svg invoicerr/frontend/public/brand/logo-mark.svg
+          check logo/lockup.svg invoicerr/frontend/public/brand/logo-full.svg
+          check logo/lockup-ink.svg invoicerr/frontend/public/brand/logo-black.svg
+          check logo/lockup-white.svg invoicerr/frontend/public/brand/logo-white.svg
+          check logo/wordmark.svg invoicerr/frontend/public/brand/logo-wordmark.svg
+          check logo/app-icon.svg invoicerr/frontend/public/brand/logo-icon.svg
+          for f in brand/favicon/*; do n=$(basename "$f"); check "favicon/$n" "invoicerr/frontend/public/$n"; done
+          check social/og.jpg landing/public/og.jpg
+          echo >> "$GITHUB_STEP_SUMMARY"
+          echo "\`index.css\` md5 on dev: \`$(md5sum < invoicerr/frontend/src/index.css | cut -c1-32)\` (DESIGN.md is transcribed from it by hand)." >> "$GITHUB_STEP_SUMMARY"
+          # Drift is reported, not failed: an upstream change must not turn an unrelated pull request red.
+          [ "$drift" = 0 ] && echo "Every copy matches its source." || echo "Drift found, see the warnings."

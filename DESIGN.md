@@ -23,7 +23,7 @@ colors:
   accent: "oklch(0.910 0.030 230)"
   accent-foreground: "oklch(0.280 0.050 230)"
   border: "oklch(0.890 0.010 230)"
-  input: "oklch(0.890 0.010 230)"
+  input: "oklch(0.660 0.015 230)"
   ring: "oklch(0.760 0.121 230)"
   overlay: "oklch(0 0 0 / 50%)"
   destructive: "oklch(0.570 0.220 24)"
@@ -37,12 +37,12 @@ colors:
   warning-foreground: "oklch(0.320 0.130 55)"
   info: "oklch(0.920 0.045 210)"
   info-foreground: "oklch(0.300 0.080 225)"
-  sidebar: "oklch(0.965 0.006 230)"
+  sidebar: "oklch(0.975 0.005 230)"
   sidebar-foreground: "oklch(0.200 0.030 230)"
   sidebar-primary: "oklch(0.640 0.130 230)"
   sidebar-primary-foreground: "oklch(0.180 0.028 230)"
-  sidebar-accent: "oklch(0.910 0.030 230)"
-  sidebar-accent-foreground: "oklch(0.280 0.050 230)"
+  sidebar-accent: "oklch(0.925 0.010 230)"
+  sidebar-accent-foreground: "oklch(0.200 0.030 230)"
   sidebar-border: "oklch(0.890 0.010 230)"
   sidebar-ring: "oklch(0.760 0.121 230)"
   chart-1: "oklch(0.640 0.130 230)"
@@ -50,6 +50,16 @@ colors:
   chart-3: "oklch(0.350 0.059 230)"
   chart-4: "oklch(0.780 0.119 230)"
   chart-5: "oklch(0.550 0.020 230)"
+  ink-2: "oklch(0.360 0.026 230)"
+  sunken: "oklch(0.955 0.008 230)"
+  raised: "oklch(0.999 0.003 230)"
+  link: "oklch(0.480 0.130 232)"
+  focus: "oklch(0.600 0.150 230)"
+  paper-bg: "oklch(0.995 0.002 230)"
+  paper-ink: "oklch(0.200 0.030 230)"
+  paper-mute: "oklch(0.450 0.020 230)"
+  paper-line: "oklch(0.890 0.010 230)"
+  paper-sunken: "oklch(0.955 0.012 230)"
   background-dark: "oklch(0.175 0.014 230)"
   foreground-dark: "oklch(0.950 0.006 230)"
   card-dark: "oklch(0.225 0.016 230)"
@@ -65,7 +75,7 @@ colors:
   accent-dark: "oklch(0.320 0.045 230)"
   accent-foreground-dark: "oklch(0.930 0.012 230)"
   border-dark: "oklch(1 0 0 / 10%)"
-  input-dark: "oklch(1 0 0 / 14%)"
+  input-dark: "oklch(1 0 0 / 42%)"
   ring-dark: "oklch(0.760 0.114 230)"
   destructive-dark: "oklch(0.680 0.200 24)"
   destructive-foreground-dark: "oklch(0.160 0.030 24)"
@@ -77,12 +87,12 @@ colors:
   warning-foreground-dark: "oklch(0.850 0.140 80)"
   info-dark: "oklch(0.280 0.050 225)"
   info-foreground-dark: "oklch(0.850 0.090 210)"
-  sidebar-dark: "oklch(0.200 0.016 230)"
+  sidebar-dark: "oklch(0.175 0.014 230)"
   sidebar-foreground-dark: "oklch(0.950 0.006 230)"
   sidebar-primary-dark: "oklch(0.760 0.136 230)"
   sidebar-primary-foreground-dark: "oklch(0.160 0.024 230)"
-  sidebar-accent-dark: "oklch(0.320 0.045 230)"
-  sidebar-accent-foreground-dark: "oklch(0.930 0.012 230)"
+  sidebar-accent-dark: "oklch(0.260 0.016 230)"
+  sidebar-accent-foreground-dark: "oklch(0.950 0.006 230)"
   sidebar-border-dark: "oklch(1 0 0 / 10%)"
   sidebar-ring-dark: "oklch(0.760 0.114 230)"
   chart-1-dark: "oklch(0.760 0.136 230)"
@@ -90,6 +100,11 @@ colors:
   chart-3-dark: "oklch(0.850 0.079 230)"
   chart-4-dark: "oklch(0.450 0.076 230)"
   chart-5-dark: "oklch(0.680 0.020 230)"
+  ink-2-dark: "oklch(0.840 0.012 230)"
+  sunken-dark: "oklch(0.200 0.014 230)"
+  raised-dark: "oklch(0.250 0.017 230)"
+  link-dark: "oklch(0.790 0.120 225)"
+  focus-dark: "oklch(0.780 0.130 230)"
   brand-ink: "#0f1f2a"
   brand-azure: "#0099cb"
   brand-white: "#ffffff"
@@ -97,23 +112,31 @@ colors:
   destructive-surface-60-dark: "#9b3c3d"
 typography:
   heading:
-    fontFamily: "Space Grotesk Variable"
+    fontFamily: "Newsreader"
+    fontWeight: 500
+    letterSpacing: "-0.012em"
   body:
-    fontFamily: "Inter Variable"
-  numeric:
-    fontFamily: "Space Mono"
-    fontWeight: 400
-    fontFeature: "'tnum' 1"
-  numeric-strong:
-    fontFamily: "Space Mono"
-    fontWeight: 700
-    fontFeature: "'tnum' 1"
+    fontFamily: "IBM Plex Sans"
+    fontSize: "15px"
+    lineHeight: 1.5
+  label-xs:
+    fontFamily: "IBM Plex Sans"
+    fontSize: "0.8125rem"
+    lineHeight: 1.4
+  figures:
+    fontFamily: "Newsreader"
+    fontWeight: 500
+    fontFeature: "'tnum' 1, 'lnum' 1"
 rounded:
   none: "0px"
-  sm: "6px"
-  md: "8px"
-  lg: "10px"
-  xl: "14px"
+  xs: "3px"
+  sm: "4px"
+  md: "6px"
+  lg: "8px"
+  xl: "10px"
+  "2xl": "12px"
+  control: "6px"
+  panel: "10px"
   full: "9999px"
 spacing:
   "0": "0px"
@@ -140,7 +163,7 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-foreground}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.control}"
     typography: "{typography.body}"
   button-secondary:
     backgroundColor: "{colors.secondary}"
@@ -188,6 +211,32 @@ components:
     backgroundColor: "{colors.sidebar-border}"
   sidebar-focus-ring:
     backgroundColor: "{colors.sidebar-ring}"
+  text-secondary:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.ink-2}"
+  link-text:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.link}"
+  panel-sunken:
+    backgroundColor: "{colors.sunken}"
+    textColor: "{colors.foreground}"
+  panel-raised:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.foreground}"
+  focus-indicator:
+    backgroundColor: "{colors.focus}"
+  paper-sheet:
+    backgroundColor: "{colors.paper-bg}"
+    textColor: "{colors.paper-ink}"
+    rounded: "{rounded.md}"
+  paper-sheet-muted-text:
+    backgroundColor: "{colors.paper-bg}"
+    textColor: "{colors.paper-mute}"
+  paper-sheet-sunken:
+    backgroundColor: "{colors.paper-sunken}"
+    textColor: "{colors.paper-ink}"
+  paper-sheet-rule:
+    backgroundColor: "{colors.paper-line}"
   chart-series-1:
     backgroundColor: "{colors.chart-1}"
   chart-series-2:
@@ -256,6 +305,20 @@ components:
     backgroundColor: "{colors.sidebar-border-dark}"
   sidebar-focus-ring-dark:
     backgroundColor: "{colors.sidebar-ring-dark}"
+  text-secondary-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.ink-2-dark}"
+  link-text-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.link-dark}"
+  panel-sunken-dark:
+    backgroundColor: "{colors.sunken-dark}"
+    textColor: "{colors.foreground-dark}"
+  panel-raised-dark:
+    backgroundColor: "{colors.raised-dark}"
+    textColor: "{colors.foreground-dark}"
+  focus-indicator-dark:
+    backgroundColor: "{colors.focus-dark}"
   chart-series-1-dark:
     backgroundColor: "{colors.chart-1-dark}"
   chart-series-2-dark:
@@ -290,11 +353,13 @@ checked against WCAG AA before it shipped.
 The tokens in the front matter above are the normative values. This prose says where each one came
 from and what it is for.
 
-**Source of truth:** [`frontend/src/index.css`](https://github.com/invoicerr-app/invoicerr/blob/main/frontend/src/index.css)
-in the product repository. The landing site
-([`landing/src/index.css`](https://github.com/invoicerr-app/landing/blob/main/src/index.css)) carries a
-copy of the subset it uses and says so in its own header comment. If a value here disagrees with
-`index.css`, `index.css` wins and this file is the bug.
+**Source of truth:** [`frontend/src/index.css`](https://github.com/invoicerr-app/invoicerr/blob/dev/frontend/src/index.css)
+in the product repository, on its default branch `dev`. This file was last transcribed from it on
+2026-12-02, after the interface redesign (`invoicerr-app/invoicerr#825` and its follow-ups). The landing
+site ([`landing/src/index.css`](https://github.com/invoicerr-app/landing/blob/main/src/index.css)) carries
+its own copy of the subset it uses, and has not followed the redesign's typefaces yet (see "Known
+disagreements" in `PROVENANCE.md`). If a value here disagrees with `index.css`, `index.css` wins and
+this file is the bug.
 
 ## Colors
 
@@ -315,13 +380,13 @@ a browser will show. These markers matter: they say the on-screen colour is not 
 
 ### Naming
 
-A token with no suffix is the light theme, read from the `:root` block of `index.css` (line 96
-onward). A token suffixed `-dark` is the dark theme, read from the `.dark` block (line 160 onward).
+A token with no suffix is the light theme, read from the `:root` block of `index.css` (line 141
+onward). A token suffixed `-dark` is the dark theme, read from the `.dark` block (line 226 onward).
 The DESIGN.md format has no theme axis, so that suffix is this file's own convention. It is not a name
 used anywhere in the product.
 
-Three tokens exist only once because `.dark` deliberately does not redefine them: `overlay`,
-`destructive-solid-foreground`, and the brand literals.
+Some tokens exist only once because `.dark` deliberately does not redefine them: `overlay`,
+`destructive-solid-foreground`, the five `paper-*` tokens, and the brand literals.
 
 ### Surfaces and text
 
@@ -333,8 +398,11 @@ Three tokens exist only once because `.dark` deliberately does not redefine them
 | `popover` | `#fbfeff` | `#141d22` | Menus and dialogs. Same pair as `card`. |
 | `muted` | `#e6ecef` | `#20282c` | A quiet fill. |
 | `muted-foreground` | `#505d64` | `#8c9ba2` | Secondary text. |
-| `border` | `#d4dce0` | white at 10% | Every hairline. Dark mode uses translucent white rather than a fixed grey. |
-| `input` | `#d4dce0` | white at 14% | Field outlines. |
+| `ink-2` | `#2f4048` | `#c3ccd1` | A second text ink, between `foreground` and `muted-foreground`. 10.05:1 on the light ground, 11.62:1 on the dark one. |
+| `sunken` | `#ebf1f4` | `#10171b` | A well set into the page, one step below the background. |
+| `raised` | `#fdffff` * | `#192328` | A surface lifted one step above `card`. |
+| `border` | `#d4dce0` | white at 10% | Every hairline, dividers only. Dark mode uses translucent white rather than a fixed grey. |
+| `input` | `#89949a` | white at 42% | Control edges. Raised in the redesign to 3:1 on `card` (WCAG 1.4.11): 3.06:1 light, and the white-at-42% composite over `card-dark` (`#777c7f`) gives 4.04:1. The hairline `border` stays for dividers. |
 | `overlay` | black at 50% | the same | The scrim behind a modal. A structural dimming layer, not content, so it is identical in both themes on purpose. |
 
 ### Brand and interaction
@@ -345,7 +413,13 @@ Three tokens exist only once because `.dark` deliberately does not redefine them
 | `primary-foreground` | `#04141c` | `#030f16` | Ink on a primary fill. Dark in both themes, because `primary` is light in both. |
 | `secondary` | `#e3edf2` | `#1d282e` | Secondary button fill. |
 | `accent` | `#cee6f2` | `#183745` | Hover and selected states. |
-| `ring` | `#50bfef` | `#59beeb` | The focus ring. |
+| `ring` | `#50bfef` | `#59beeb` | Decorative ring. Since the redesign it is no longer the focus indicator; `focus` is. |
+| `focus` | `#008ec8` * | `#4bc6fa` | The only colour a focus indicator is drawn with: a 2px outline, offset 2px (1px on text fields, whose edge takes the same colour). 3.44:1 on the light ground, 9.72:1 on the dark one. |
+| `link` | `#006899` * | `#55caf4` | Link text. 5.71:1 on the light ground and 6.05:1 on `card`; 10.08:1 and 9.08:1 in dark. |
+
+Two hover and press shades are not tokens with values of their own: `--primary-edge` and
+`--primary-hover` are `primary` with its lightness lowered by 0.07 and 0.03 through CSS relative colour
+syntax (`oklch(from var(--primary) calc(l - 0.07) c h)`), so they follow the theme automatically.
 
 ### Semantic tones
 
@@ -402,10 +476,27 @@ product does not have.
 
 ### The sidebar
 
-The sidebar has its own surface pair; its other tokens repeat the values above. `index.css` also
-carries a second `:root` / `.dark` pair for the sidebar inside `@layer base`. It is dead weight and
-says so in its own comment: Tailwind v4 resolves unlayered rules before layered ones regardless of
-source order, so the unlayered block always wins. Do not read those lines as a second source of truth.
+Since the redesign the sidebar sits on the page ground itself (`sidebar` equals `background` in both
+themes), separated from the content by one hairline, and the active row is a grey pill
+(`sidebar-accent`) with body ink on it rather than an azure-tinted one: 14.48:1 light, 13.40:1 dark. Its
+other tokens repeat the values above. The second, unreachable sidebar block that `index.css` used to
+carry inside `@layer base` is gone.
+
+### Paper
+
+A rendered invoice or quote previews as a printed sheet: white, with its own ink, in both themes,
+because the PDF it stands for is white. The `paper-sheet` utility (`index.css` line 415) re-points
+`background`, `card`, `foreground`, `muted-foreground`, `ink-2`, `border`, `muted` and `sunken` at the
+five `paper-*` tokens, forces `color-scheme: light`, and draws the sheet with `rounded-md` and the
+`sheet` shadow. None of the `paper-*` tokens has a `.dark` value, on purpose.
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| `paper-bg` | `#fcfefe` | The sheet. |
+| `paper-ink` | `#061821` | Text on the sheet, the same value as light `foreground`. 17.79:1. |
+| `paper-mute` | `#4a585e` | Secondary text on the sheet. 7.29:1. |
+| `paper-line` | `#d4dce0` | Rules and table lines, the same value as light `border`. |
+| `paper-sunken` | `#e8f2f7` | A shaded band inside the sheet. |
 
 ### The logo's own colours
 
@@ -425,73 +516,106 @@ colour and the azure follows the theme.
 
 ## Typography
 
-Three families, all self-hosted through Fontsource. `index.css` states the reason in its header: the
-PWA has to work offline and no font request may leak to a third party. There is no Google Fonts call at
-runtime.
+Two families since the redesign, both self-hosted through Fontsource. `index.css` states the reason in
+its header: the PWA has to work offline and no font request may leak to a third party. There is no
+Google Fonts call at runtime.
 
 | Front matter token | Family | Package | Weights shipped | Used for |
 | --- | --- | --- | --- | --- |
-| `heading` | Space Grotesk Variable | `@fontsource-variable/space-grotesk` ^5.3.0 | the whole variable axis, one file | `h1` to `h4`, applied in `@layer base` |
-| `body` | Inter Variable | `@fontsource-variable/inter` ^5.3.0 | the whole variable axis, one file | body and all interface text |
-| `numeric`, `numeric-strong` | Space Mono | `@fontsource/space-mono` ^5.3.0 | static `400` and `700` only | figures and codes |
+| `body`, `label-xs` | IBM Plex Sans | `@fontsource/ibm-plex-sans` ^5.3.0 | static `400`, `500`, `600`, `700` | body and all interface text, and `h3` / `h4`, which label groups |
+| `heading` | Newsreader | `@fontsource/newsreader` ^5.3.0 | static `400`, `500`, `600` | `h1` and `h2`, page and section titles, at weight 500 with `-0.012em` tracking |
+| `figures` | Newsreader | the same | `500` | every amount |
 
-Fallback stacks, verbatim from `index.css` lines 22 to 24. The front matter carries only the family
-name, because `fontFamily` is a single string in this format and the fallback chain has nowhere to go:
+Newsreader's Latin 500 is declared by hand in `index.css` (lines 15 to 29) rather than imported, so it
+can carry `ascent-override: 90%` and `descent-override: 22%`; that is what keeps a title and an amount
+on the same baseline grid as the interface face.
+
+Stacks, verbatim from `index.css` lines 45 to 48. The front matter carries only the family name,
+because `fontFamily` is a single string in this format and the fallback chain has nowhere to go:
 
 ```css
---font-sans:    'Inter Variable', ui-sans-serif, system-ui, sans-serif;
---font-heading: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
---font-mono:    'Space Mono', ui-monospace, 'SFMono-Regular', monospace;
+--font-sans:    "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+--font-heading: "Newsreader", ui-serif, Georgia, serif;
+--font-figures: "Newsreader", ui-serif, Georgia, serif;
+--font-mono:    ui-monospace, "SFMono-Regular", "Cascadia Mono", "DejaVu Sans Mono", monospace;
 ```
 
-No italic of Space Mono is imported, because the product uses that face only for numbers and codes.
+No monospace face is shipped any more: `--font-mono` is a system stack, for code only. Amounts moved
+from Space Mono to Newsreader.
 
-Monetary and numeric cells use a custom utility rather than Tailwind's `tabular-nums`, because the face
-has to change too (`index.css` line 293):
+Monetary cells use a custom utility rather than Tailwind's `tabular-nums`, because the face changes too
+(`index.css` line 343):
 
 ```css
 @utility amount {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-figures);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 500;
 }
 ```
 
-The `fontFeature: "'tnum' 1"` on `numeric` and `numeric-strong` is this file's translation of that
-`font-variant-numeric: tabular-nums` into the OpenType feature the format can express. It is the only
-value in the front matter that is a translation rather than a transcription.
+The `fontFeature: "'tnum' 1, 'lnum' 1"` on `figures` is this file's translation of that
+`font-variant-numeric` into the OpenType features the format can express. It is the only value in the
+front matter that is a translation rather than a transcription.
 
-**No font sizes are declared, and that is not an omission.** `index.css` sets sizes per component and
-says in its own comment that a full type-scale pass is still outstanding. Inventing a scale here would
-be inventing a design decision the product has not made.
+**Sizes.** The body is set at `15px` with a line height of `1.5` (`@layer base`, line 300), and
+`--text-xs` is overridden to `0.8125rem` (13px) with a line height of `1.4`, carried as `label-xs`.
+Every other size is still set per component; no wider type scale is declared, and this file does not
+invent one.
 
 ## Layout
 
-No override. Neither stylesheet redefines `--spacing`, so the product runs on Tailwind's default
-0.25rem scale. The `spacing` block in the front matter is that stock scale, written out at the steps
-the product actually uses, so a tool has something to diff rather than nothing.
+Neither stylesheet redefines `--spacing`, so the product runs on Tailwind's default 0.25rem scale. The
+`spacing` block in the front matter is that stock scale, written out at the steps the product actually
+uses, so a tool has something to diff rather than nothing.
+
+Every authenticated page opens on one content column, the `page-content` utility (`index.css` line
+384): centred, `max-width: 80rem`, inline gutters of `1rem` widening to `1.5rem` from 768px, `0.25rem`
+above and `2rem` below. One width and one pair of gutters, so changing page never moves the reading
+edges.
 
 ## Elevation & Depth
 
-No override either. Grepping `--shadow` and `box-shadow` in both stylesheets returns nothing: the
-product uses Tailwind's stock `shadow-*` utilities unchanged. Depth in this identity comes from the
-surface ladder (`background`, then `card` and `popover` one step off it) rather than from shadows.
+The redesign introduced named shadows. Each `--shadow-*` utility points at an `--elev-*` value that
+`:root` and `.dark` define separately (`index.css` lines 216 to 223 and 284 to 285):
 
-`overlay` is the only deliberate depth token: plain black at 50%, identical in both themes, because a
-themed scrim would either wash out in dark mode or barely darken anything in light mode.
+| Utility | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `shadow-sheet` | `0 1px 2px` ink at 8%, plus `0 8px 24px -12px` ink at 18% | a 1px white ring at 8%, plus `0 12px 28px -14px` black at 60% | the paper sheet, raised panels |
+| `shadow-pop` | `0 8px 24px -6px` ink at 22%, plus a 1px `border` ring | `0 12px 30px -8px` black at 70%, plus a 1px `border` ring | menus, popovers, dialogs |
+| `shadow-control` | `0 1px 0` ink at 7% | the same | resting controls |
+| `shadow-inset` | `inset 0 1px 2px` ink at 6% | the same | fields |
+| `shadow-press` | `0 2px 0` in `primary` darkened by 0.12 L | the same, following `primary-dark` | the bottom edge of a primary button |
+| `shadow-press-destructive` | the same recipe on `destructive` | the same | the bottom edge of a destructive button |
+
+"Ink" above is `oklch(0.2 0.03 230)`, the light `foreground`. The dark theme replaces soft shadows with
+a hairline ring, because a shadow barely reads on a near-black ground.
+
+Buttons also carry press feedback (`press` utility, line 399 onward): `scale(0.97)` on `:active`,
+120ms on `cubic-bezier(0.23, 1, 0.32, 1)` (`--ease-out`), transform only, switched off under
+`prefers-reduced-motion`.
+
+`overlay` remains the scrim: plain black at 50%, identical in both themes, because a themed scrim
+would either wash out in dark mode or barely darken anything in light mode.
 
 ## Shapes
 
-One base value, three derived steps (`index.css` lines 18 to 21 and 104):
+Since the redesign, radii are declared by role as plain pixel values, with no `--radius` base and no
+`calc()` (`index.css` lines 36 to 44). Squarer than a pill on purpose:
 
-| Token | Declared as | Computed |
+| Token | Value | Role |
 | --- | --- | --- |
-| `--radius` | `0.625rem` | 10px, the `lg` step |
-| `--radius-sm` | `calc(var(--radius) - 4px)` | 6px |
-| `--radius-md` | `calc(var(--radius) - 2px)` | 8px |
-| `--radius-xl` | `calc(var(--radius) + 4px)` | 14px |
+| `--radius-xs` | 3px | |
+| `--radius-sm` | 4px | |
+| `--radius-md` | 6px | the paper sheet |
+| `--radius-lg` | 8px | |
+| `--radius-xl` | 10px | |
+| `--radius-2xl` | 12px | |
+| `--radius-control` | 6px | buttons, fields, every control |
+| `--radius-panel` | 10px | cards and panels |
 
-The front matter resolves those `calc()` expressions to pixels, since the format has no arithmetic.
-`none` and `full` are Tailwind's own ends of the scale, included so the set is usable.
+`none` and `full` in the front matter are Tailwind's own ends of the scale, included so the set is
+usable.
 
 **The logo does not use this scale.** The mark's rounded square is a 72-unit corner radius on a
 320-unit square (`M168 96H344A72 72 0 0 1 416 168...`), and the app-icon tile is `rx="114.176"` on 512,
@@ -514,6 +638,8 @@ Three real contrast numbers, computed with the same WCAG formula the linter uses
 | `button-primary` | 5.72:1 | 9.27:1 |
 | `panel-muted` | 5.70:1 | 5.23:1 |
 | `button-destructive` | 4.81:1 | 6.20:1 |
+| `sidebar-item-active` | 14.48:1 | 13.40:1 |
+| `link-text` | 5.71:1 | 10.08:1 |
 
 `button-destructive` at 4.81:1 in light is the tightest pairing in the system. `index.css` records that
 this was arrived at deliberately after owner feedback that the red was too dark: lightness moved
@@ -528,9 +654,12 @@ this was arrived at deliberately after owner feedback that the red was too dark:
 - **Do** use `oklch()` when adding a colour to the product, so it stays in the same space as the rest.
 - **Don't** introduce a second green. Green means `success`.
 - **Don't** add a `.dark` override for `destructive-solid-foreground`. The composite maths above is why.
-- **Don't** treat the `@layer base` sidebar block in `index.css` as a source of truth. It is unreachable
-  and documented as such.
-- **Don't** invent a type scale from this file. The product has not set one.
+- **Don't** draw focus with `ring`. The focus indicator is a 2px `focus` outline, and nothing else.
+- **Don't** use `border` for a control edge. Controls take `input`, which clears 3:1; `border` is for
+  dividers.
+- **Don't** theme the paper sheet. It stays white in dark mode because the PDF does.
+- **Don't** invent a type scale from this file. The product has set the body and `text-xs` sizes and
+  nothing more.
 
 ## Provenance of every value here
 
@@ -538,7 +667,8 @@ The format has no field for a citation, so the citations live in the prose above
 front matter, and they are deliberate rather than decorative. Every table names the file and, where it
 is stable enough to be useful, the line. The three files cited are:
 
-- `invoicerr/frontend/src/index.css`: the whole palette, the fonts, the radii, the `amount` utility.
+- `invoicerr/frontend/src/index.css`: the whole palette, the fonts and sizes, the radii, the shadows, the
+  `amount`, `page-content`, `paper-sheet` and `press` utilities.
 - `invoicerr/frontend/index.html`: the two `theme-color` values, and the comment that independently
   confirms the OKLCH to sRGB conversion used throughout.
 - `landing/src/components/brand-mark.tsx`: how the mark is coloured in the running interface.
@@ -551,7 +681,10 @@ Stated so nobody reads a gap as a decision:
 - **Alpha-composited surfaces.** `destructive-surface-60-dark` is a precomputed literal because the
   format cannot express "this colour at 60% over that one".
 - **Fallback font stacks.** Only the first family survives.
-- **`calc()` in radii.** Resolved to pixels here; the product keeps the expressions.
+- **Relative colours.** `--primary-edge`, `--primary-hover` and the press shadows are computed from
+  `primary` and `destructive` with `oklch(from ...)`; the format has no arithmetic, so they are
+  described rather than tokenised.
+- **Shadows.** The format has no elevation field; the `--elev-*` values are quoted in prose.
 - **Per-component type sizes**, which the product sets in components and has not yet unified.
 
 ## The phrases the product actually uses
@@ -560,7 +693,7 @@ Quoted with their source. Do not paraphrase them into something new.
 
 | Phrase | Where |
 | --- | --- |
-| "The invoicing app that keeps up with you." | `landing/src/components/sections/hero.tsx` line 48 |
-| "Open-source invoicing, in the cloud or on your own server." | `landing/src/components/footer.tsx` line 54 |
+| "The invoicing app that keeps up with you" | `landing/src/i18n/home/en.ts` line 46, the hero title (no final full stop on the site) |
+| "Open-source invoicing and e-invoicing for freelancers, small businesses and their accountants." | `landing/src/i18n/home/en.ts` lines 18 and 252, the meta description and the footer tagline |
 | "Open-source invoicing for freelancers" | `documentation/docusaurus.config.ts` line 11, the Docusaurus `tagline` |
 | "OPEN SOURCE · SELF-HOSTED" | the badge rendered in `social/og.jpg` and `social/banner.webp` |
