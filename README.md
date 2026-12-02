@@ -171,3 +171,17 @@ code block under each one.
 
 Nothing in this repository was drawn for it. Provenance, and the exports, are recorded in
 [PROVENANCE.md](./PROVENANCE.md).
+
+## Staying in sync
+
+This repository follows the product on its own. The `Sync` workflow
+([`.github/workflows/sync.yml`](./.github/workflows/sync.yml)) runs every hour, compares every copied
+file with its source in `invoicerr` (`dev`) and `landing` (`main`), and when one has moved opens or
+updates a single pull request on the branch `automation/brand-resync`: the source copied again, the
+recoloured SVGs re-derived, the rasters that depend on them regenerated from the vector with
+`scripts/render-rasters.sh`, and a dated entry added to the "Re-syncs" section of PROVENANCE.md.
+Nothing reaches `main` without a person merging that pull request.
+
+`DESIGN.md` is transcribed by hand, so the workflow does not rewrite it: when
+`frontend/src/index.css` changes, the pull request says so and records the new md5 in
+`.sync/index.css.md5`, and the transcription is done in that same pull request before it is merged.

@@ -1,0 +1,115 @@
+name: Sync
+
+# Keeps this repository in line with the product repositories without anyone having to remember.
+# Every hour (and on demand, or when a product repository sends a `brand-sources-changed` dispatch)
+# it runs scripts/sync.sh against invoicerr `dev` and landing `main`, and opens or updates one pull
+# request, on the fixed branch automation/brand-resync, whenever a source moved. On a pull request
+# that touches the sync itself it runs the same script without opening anything, then simulates an
+# upstream change to prove the copy, derivation and raster steps fire.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [brand-sources-changed]
+  pull_request:
+    paths:
+      - scripts/**
+      - .sync/**
+      - .github/workflows/sync.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brand-sync-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: brand
+      - uses: actions/checkout@v4
+        with:
+          repository: invoicerr-app/invoicerr
+          ref: dev
+          path: invoicerr
+          sparse-checkout: |
+            frontend/public
+            frontend/src/index.css
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          repository: invoicerr-app/landing
+          ref: main
+          path: landing
+          sparse-checkout: public/og.jpg
+          sparse-checkout-cone-mode: false
+      - name: Install librsvg and ImageMagick
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin imagemagick
+          rsvg-convert --version
+
+      - name: Sync
+        run: brand/scripts/sync.sh invoicerr landing "$RUNNER_TEMP/report.md"
+      - name: Report
+        run: |
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          git -C brand status --short
+
+      - name: Open or update the re-sync pull request
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          path: brand
+          branch: automation/brand-resync
+          base: main
+          delete-branch: true
+          author: Roméo Chevrier <impr.visible@gmail.com>
+          committer: Roméo Chevrier <impr.visible@gmail.com>
+          commit-message: |
+            Re-sync brand assets from the product repositories
+
+            Signed-off-by: Roméo Chevrier <impr.visible@gmail.com>
+          title: Re-sync brand assets from the product repositories
+          body-path: ${{ runner.temp }}/report.md
+
+      # Pull requests only: a clean tree is expected against today's sources, then a simulated change
+      # to the mark upstream must re-copy it, re-derive both recoloured marks and regenerate their
+      # rasters, and nothing else.
+      - name: Expect no change against today's sources
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ -n "$(git -C brand status --porcelain)" ]; then
+            echo "::warning::the sources have moved since this branch was cut; see the report"
+          fi
+      - name: Simulate an upstream change to the mark
+        if: github.event_name == 'pull_request'
+        run: |
+          sed -i 's/translate(18.5 -52.856)/translate(18.5 -52.5)/' invoicerr/frontend/public/brand/logo-mark.svg
+          brand/scripts/sync.sh invoicerr landing "$RUNNER_TEMP/simulated.md"
+          {
+            echo
+            echo "## Simulated upstream change to logo-mark.svg"
+            echo
+            cat "$RUNNER_TEMP/simulated.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+          changed=$(git -C brand status --porcelain | awk '{print $2}' | sort | tr '\n' ' ')
+          echo "changed: $changed"
+          expected="PROVENANCE.md logo/mark-duo.svg logo/mark-white.svg logo/mark.svg png/mark-duo-256.png png/mark-duo-512.png png/mark-white-512.png preview/mark-white-on-dark.png "
+          if [ "$changed" != "$expected" ]; then
+            echo "::error::expected: $expected"
+            exit 1
+          fi
+          grep -q 'translate(18.5 -52.5)' brand/logo/mark-duo.svg
+          grep -q 'translate(18.5 -52.5)' brand/logo/mark-white.svg
+          grep -q 'fill="#0099cb"' brand/logo/mark-duo.svg
+          tail -20 brand/PROVENANCE.md
