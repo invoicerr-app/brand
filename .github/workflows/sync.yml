@@ -2,10 +2,12 @@ name: Sync
 
 # Keeps this repository in line with the product repositories without anyone having to remember.
 # Every hour (and on demand, or when a product repository sends a `brand-sources-changed` dispatch)
-# it runs scripts/sync.sh against invoicerr `dev` and landing `main`, and opens or updates one pull
-# request, on the fixed branch automation/brand-resync, whenever a source moved. On a pull request
-# that touches the sync itself it runs the same script without opening anything, then simulates an
-# upstream change to prove the copy, derivation and raster steps fire.
+# it runs scripts/sync.sh against invoicerr `dev` and landing `main` and, whenever a source moved,
+# scripts/publish.sh pushes the fixed branch automation/brand-resync and opens or updates one pull
+# request from it. While the repository does not let Actions open pull requests, publish.sh keeps a
+# tracking issue with the compare link instead, and switches to the pull request once it may. On a
+# pull request that touches the sync itself it simulates an upstream change to prove the copy,
+# derivation and raster steps fire, then publishes that change on a throwaway branch and cleans it up.
 
 on:
   schedule:
@@ -32,6 +34,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,22 +68,13 @@ jobs:
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
           git -C brand status --short
 
-      - name: Open or update the re-sync pull request
+      - name: Publish the re-sync (pull request, or tracking issue until Actions may open one)
         if: github.event_name != 'pull_request'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          path: brand
-          branch: automation/brand-resync
-          base: main
-          delete-branch: true
-          author: Roméo Chevrier <impr.visible@gmail.com>
-          committer: Roméo Chevrier <impr.visible@gmail.com>
-          commit-message: |
-            Re-sync brand assets from the product repositories
-
-            Signed-off-by: Roméo Chevrier <impr.visible@gmail.com>
-          title: Re-sync brand assets from the product repositories
-          body-path: ${{ runner.temp }}/report.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          brand/scripts/publish.sh brand automation/brand-resync "$RUNNER_TEMP/report.md"
+          "Re-sync brand assets from the product repositories"
 
       # Pull requests only: a clean tree is expected against today's sources, then a simulated change
       # to the mark upstream must re-copy it, re-derive both recoloured marks and regenerate their
@@ -113,3 +107,49 @@ jobs:
           grep -q 'translate(18.5 -52.5)' brand/logo/mark-white.svg
           grep -q 'fill="#0099cb"' brand/logo/mark-duo.svg
           tail -20 brand/PROVENANCE.md
+
+      # Pull requests only: publish the simulated change on a throwaway branch through the same script,
+      # check that a pull request or a tracking issue now points at it, then publish a clean tree,
+      # which must delete the branch and close what was opened.
+      - name: Publish the simulated change on a throwaway branch
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TEST_BRANCH: automation/brand-resync-test-pr-${{ github.event.number }}
+          TEST_TITLE: "Brand re-sync publish test (pull request #${{ github.event.number }})"
+        run: |
+          brand/scripts/publish.sh brand "$TEST_BRANCH" "$RUNNER_TEMP/simulated.md" "$TEST_TITLE"
+          git -C brand ls-remote --exit-code --heads origin "$TEST_BRANCH" >/dev/null
+          pr=$(gh pr list --head "$TEST_BRANCH" --state open --json url --jq '.[0].url // empty')
+          issue=$(gh issue list --state open --json number,title,body \
+            --jq "map(select(.title == \"$TEST_TITLE\")) | .[0] // empty")
+          if [ -n "$pr" ]; then
+            echo "opened pull request $pr"
+          elif [ -n "$issue" ] && echo "$issue" | grep -q "compare/main...$TEST_BRANCH"; then
+            echo "opened tracking issue #$(echo "$issue" | jq .number) with the compare link"
+          else
+            echo "::error::neither a pull request nor a tracking issue points at $TEST_BRANCH"
+            exit 1
+          fi
+          git -C brand reset -q --hard HEAD~1
+          brand/scripts/publish.sh brand "$TEST_BRANCH" "$RUNNER_TEMP/simulated.md" "$TEST_TITLE"
+          if git -C brand ls-remote --exit-code --heads origin "$TEST_BRANCH" >/dev/null; then
+            echo "::error::$TEST_BRANCH survived a clean publish"
+            exit 1
+          fi
+          test -z "$(gh issue list --state open --json title --jq "map(select(.title == \"$TEST_TITLE\"))[]")"
+          test -z "$(gh pr list --head "$TEST_BRANCH" --state open --json url --jq '.[]')"
+      - name: Clean up the throwaway branch
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TEST_BRANCH: automation/brand-resync-test-pr-${{ github.event.number }}
+          TEST_TITLE: "Brand re-sync publish test (pull request #${{ github.event.number }})"
+        working-directory: brand
+        run: |
+          git push -q origin --delete "$TEST_BRANCH" 2>/dev/null || true
+          for n in $(gh issue list --state open --json number,title --jq "map(select(.title == \"$TEST_TITLE\"))[].number"); do
+            gh issue close "$n" --comment "Publish test finished."
+          done
