@@ -182,6 +182,13 @@ recoloured SVGs re-derived, the rasters that depend on them regenerated from the
 `scripts/render-rasters.sh`, and a dated entry added to the "Re-syncs" section of PROVENANCE.md.
 Nothing reaches `main` without a person merging that pull request.
 
+GitHub Actions may only open that pull request when "Allow GitHub Actions to create and approve pull
+requests" is on for the organization and for this repository (Settings, Actions, General). Until then
+`scripts/publish.sh` still pushes the branch, and opens or updates one issue with the same title and a
+compare link from which the pull request can be opened by hand. The first run after the setting is
+turned on opens the pull request itself and closes that issue. When the sources match again, the
+branch is deleted and the issue closed.
+
 `DESIGN.md` is transcribed by hand, so the workflow does not rewrite it: when
 `frontend/src/index.css` changes, the pull request says so and records the new md5 in
 `.sync/index.css.md5`, and the transcription is done in that same pull request before it is merged.
