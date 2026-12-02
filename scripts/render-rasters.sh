@@ -22,13 +22,13 @@ png/wordmark-512.png wordmark.svg 512
 png/wordmark-white-512.png wordmark-white.svg 512
 LIST
 
-# target, source, width before the 40px border
-while read -r target src width; do
+# target, source, width, border in pixels
+while read -r target src width border; do
   [ -z "$target" ] && continue
   rsvg-convert -w "$width" "$root/logo/$src" \
-    | convert - -background '#0a1215' -alpha remove -bordercolor '#0a1215' -border 40 "$out/$target"
+    | convert - -background '#0a1215' -alpha remove -bordercolor '#0a1215' -border "$border" "$out/$target"
 done <<'LIST'
-preview/lockup-white-on-dark.png lockup-white.svg 1024
-preview/wordmark-white-on-dark.png wordmark-white.svg 1024
-preview/mark-white-on-dark.png mark-white.svg 432
+preview/lockup-white-on-dark.png lockup-white.svg 1024 40
+preview/wordmark-white-on-dark.png wordmark-white.svg 1024 40
+preview/mark-white-on-dark.png mark-white.svg 512 0
 LIST
